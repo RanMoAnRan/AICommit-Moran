@@ -1,0 +1,198 @@
+<idea-plugin>
+    <id>com.moran.aicommit</id>
+    <name>AICommit-Moran</name>
+    <vendor email="example@example.com">Moran</vendor>
+
+    <description><![CDATA[
+        <h2>AICommit-Moran</h2>
+        <p>
+            AICommit-Moran helps generate high-quality commit messages directly inside IntelliJ IDEA.
+            It reads your current Git changes and calls an OpenAI-compatible API to produce concise,
+            editable commit messages.
+        </p>
+
+        <h3>Main Features</h3>
+        <ul>
+            <li>Generate commit messages from the IDEA Commit tool window or the Tools menu.</li>
+            <li>Use selected/included Commit files first; when nothing is selected, fallback to all Git changes.</li>
+            <li>Support staged, unstaged, and selected unversioned new files.</li>
+            <li>Write generated messages directly into the Commit Message box.</li>
+            <li>Protect existing commit text with overwrite / append / cancel choices.</li>
+            <li>Configure OpenAI-compatible Base URL, API Key, Model, Language, Temperature, and max diff size.</li>
+            <li>Fetch model list automatically from <code>/models</code>, while still allowing custom model names.</li>
+            <li>Choose commit style: Conventional Commit, concise Chinese, detailed Chinese, or English Conventional Commit.</li>
+            <li>Skip sensitive files using configurable ignore patterns before sending diff content to AI.</li>
+        </ul>
+
+        <h3>Privacy and Control</h3>
+        <ul>
+            <li>API keys are stored with JetBrains PasswordSafe.</li>
+            <li>The plugin does not run <code>git commit</code> or <code>git push</code>.</li>
+            <li>You can review or edit generated messages before committing.</li>
+            <li>Sensitive Ignore Patterns can exclude files such as <code>.env</code>, <code>*.key</code>, <code>*.pem</code>, and production config files.</li>
+        </ul>
+
+        <h3>Typical Workflow</h3>
+        <ol>
+            <li>Open Settings -> Tools -> AICommit-Moran.</li>
+            <li>Configure Base URL, API Key, Model, Language, and Commit Style.</li>
+            <li>Open the Commit tool window and select the files you want to commit.</li>
+            <li>Click Generate Commit Message.</li>
+            <li>Review the generated text and commit manually.</li>
+        </ol>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <h2>0.8.10</h2>
+        <ul>
+            <li>Unified project, folder, and distribution artifact naming as AICommit-Moran.</li>
+            <li>Updated remaining visible AI Commit wording to AICommit-Moran.</li>
+        </ul>
+
+        <h2>0.8.9</h2>
+        <ul>
+            <li>Renamed Settings page, dialogs, notifications, and configuration prompts to AICommit-Moran.</li>
+        </ul>
+
+        <h2>0.8.7</h2>
+        <ul>
+            <li>Removed Custom from CLI Preset options.</li>
+            <li>Hidden CLI Command Template from Settings and manage built-in CLI commands internally.</li>
+            <li>Moved Test CLI next to CLI Preset.</li>
+        </ul>
+
+        <h2>0.8.6</h2>
+        <ul>
+            <li>Strengthened built-in commit style prompts with explicit output formats and examples.</li>
+            <li>Improved Local CLI commit message structure for Claude, Gemini, and Codex providers.</li>
+        </ul>
+
+        <h2>0.8.5</h2>
+        <ul>
+            <li>Claude Code and Gemini CLI presets now write final output to <code>{{outputFile}}</code>.</li>
+            <li>All built-in CLI presets now prefer the final output file before falling back to stdout parsing.</li>
+            <li>Existing legacy Claude/Gemini/Codex templates are auto-upgraded when possible.</li>
+        </ul>
+
+        <h2>0.8.4</h2>
+        <ul>
+            <li>Fixed Codex CLI output parsing to avoid writing session logs into Commit Message.</li>
+            <li>Added <code>{{outputFile}}</code> variable for CLI command templates.</li>
+            <li>Codex CLI preset now uses <code>--output-last-message</code> to capture only the final answer.</li>
+        </ul>
+
+        <h2>0.8.3</h2>
+        <ul>
+            <li>Moved Test Connection next to the Model field for quicker OpenAI-compatible setup.</li>
+            <li>Moved Test CLI next to the CLI Preset field.</li>
+        </ul>
+
+        <h2>0.8.2</h2>
+        <ul>
+            <li>Improved Local CLI execution on macOS by running commands through the user shell.</li>
+            <li>Local CLI mode no longer requires Model, Base URL, or API Key configuration.</li>
+            <li>Model field is hidden when Provider Type is Local CLI.</li>
+        </ul>
+
+        <h2>0.8.1</h2>
+        <ul>
+            <li>Improved Settings UI with dynamic field visibility.</li>
+            <li>Custom Prompt Template is shown only when Commit Style is Custom.</li>
+            <li>OpenAI-compatible and Local CLI fields are shown only for the selected Provider Type.</li>
+        </ul>
+
+        <h2>0.8.0</h2>
+        <ul>
+            <li>Added Local CLI provider support.</li>
+            <li>Support Claude Code, Gemini CLI, Codex CLI, and custom CLI command templates.</li>
+            <li>Added CLI test action and CLI timeout configuration.</li>
+        </ul>
+
+        <h2>0.7.0</h2>
+        <ul>
+            <li>Added Custom Commit Style with editable Prompt Template.</li>
+            <li>Custom templates support <code>{{diff}}</code>, <code>{{language}}</code>, and <code>{{commitStyle}}</code> variables.</li>
+        </ul>
+
+        <h2>0.6.8</h2>
+        <ul>
+            <li>Updated the Generate Commit Message action icon to match the main plugin icon style.</li>
+        </ul>
+
+        <h2>0.6.7</h2>
+        <ul>
+            <li>Adjusted IDE compatibility metadata to start from IntelliJ IDEA 2024.3 build 243.</li>
+            <li>Kept Marketplace display name as AICommit-Moran.</li>
+        </ul>
+
+        <h2>0.6.5</h2>
+        <ul>
+            <li>Renamed the Marketplace display name to AICommit-Moran to avoid name conflicts.</li>
+        </ul>
+
+        <h2>0.6.3</h2>
+        <ul>
+            <li>Added a polished AI + Git plugin icon for the plugin details page.</li>
+            <li>Added a dedicated toolbar/menu action icon for Generate Commit Message.</li>
+        </ul>
+
+        <h2>0.6.2</h2>
+        <ul>
+            <li>Expanded plugin Overview content for the IDEA plugin details page.</li>
+            <li>Added What's New / change notes metadata.</li>
+        </ul>
+
+        <h2>0.6.1</h2>
+        <ul>
+            <li>When no files are selected in the Commit tool window, AICommit-Moran now falls back to all Git changes.</li>
+            <li>Removed the blocking “please select files” behavior for empty selection.</li>
+        </ul>
+
+        <h2>0.6.0</h2>
+        <ul>
+            <li>Added configurable Sensitive Ignore Patterns.</li>
+            <li>Support glob rules such as <code>*.key</code>, <code>*token*</code>, and directory rules like <code>private/</code>.</li>
+        </ul>
+
+        <h2>0.5.0</h2>
+        <ul>
+            <li>Support selected unversioned new files.</li>
+            <li>Skip sensitive files before sending diff content to AI.</li>
+            <li>Use IDEA notifications after writing commit messages instead of blocking dialogs.</li>
+            <li>Prompt before overwriting an existing Commit Message, with overwrite / append / cancel options.</li>
+            <li>Add configurable Commit Style templates.</li>
+        </ul>
+
+        <h2>0.4.0</h2>
+        <ul>
+            <li>Model field can fetch model list from OpenAI-compatible <code>/models</code>.</li>
+            <li>Language field is now a dropdown.</li>
+        </ul>
+
+        <h2>0.3.0</h2>
+        <ul>
+            <li>Generate commit messages from selected files in the IDEA Commit tool window.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable
+                instance="com.moran.aicommit.settings.AiCommitConfigurable"
+                displayName="AICommit-Moran"/>
+    </extensions>
+
+    <actions>
+        <action
+                id="com.moran.aicommit.GenerateCommitMessageAction"
+                class="com.moran.aicommit.action.GenerateCommitMessageAction"
+                text="AICommit-Moran: Generate Commit Message"
+                description="Generate a commit message from current Git diff with AICommit-Moran"
+                icon="/icons/aiCommit.svg">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <add-to-group group-id="Vcs.MessageActionGroup" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
